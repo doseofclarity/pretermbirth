@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MCN: Premature Delivery (Preterm Birth) – Adele Pillitteri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #b45309; border-radius: 8px; }
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover,
+        .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+        .quiz-feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .quiz-feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+        .nav-btn.active { background-color: #ffedd5; color: #9a3412; border-right: 4px solid #ea580c; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { preterm: { light: '#ffedd5', DEFAULT: '#ea580c', dark: '#9a3412' } } } }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-preterm-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40"><i class="fa-solid fa-bars text-2xl"></i></button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none"><i class="fa-solid fa-calendar-week mr-2"></i> Premature Delivery</h1>
+        <div class="w-8"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-all duration-300 shrink-0 border-r border-slate-200 overflow-y-auto">
+        <div class="p-6 bg-gradient-to-br from-preterm-dark to-preterm text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-baby-carriage text-preterm-light mr-2"></i> Premature Delivery</h1>
+            <p class="text-sm text-slate-300 mt-1">Adele Pillitteri · Maternal‑Child Nursing</p>
+        </div>
+        <div class="flex-1 py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors"><i class="fa-solid fa-house w-6 nav-icon"></i><i class="fa-solid fa-lock w-6 hidden text-slate-400"></i> Home / Start</button></li>
+                <li><button onclick="showSection('overview')" id="btn-overview" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-book-open w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 1. Definition & Significance</button></li>
+                <li><button onclick="showSection('risk')" id="btn-risk" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-chart-line w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 2. Risk Factors & Prevention</button></li>
+                <li><button onclick="showSection('diagnosis')" id="btn-diagnosis" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-stethoscope w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 3. Prediction & Diagnosis</button></li>
+                <li><button onclick="showSection('management')" id="btn-management" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-hand-holding-medical w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 4. Management (Tocolysis, Steroids)</button></li>
+                <li><button onclick="showSection('complications')" id="btn-complications" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-exclamation-triangle w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 5. Neonatal Complications & Outcomes</button></li>
+                <li><button onclick="showSection('nursing')" id="btn-nursing" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 6. Nursing Care & Parent Support</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-brain w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 7. Mnemonic Appendix</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-preterm mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-preterm"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 focus:outline-none shadow-inner pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+            <!-- HOME -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-preterm-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5"><i class="fa-solid fa-baby-carriage text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-preterm-light mb-6"><i class="fa-solid fa-calendar-week text-5xl"></i></div>
+                        <h3 class="text-xl font-bold text-slate-300 mb-2 uppercase">Maternal‑Child Nursing · Adele Pillitteri</h3>
+                        <h1 class="text-4xl md:text-6xl font-black leading-tight drop-shadow-md">Premature Delivery<br>(Preterm Birth)</h1>
+                        <p class="text-lg max-w-2xl mx-auto mt-6 text-slate-200">Birth before 37 completed weeks of gestation. Leading cause of neonatal morbidity and mortality. Master risk factors, prediction, prevention, tocolysis, corticosteroids, and nursing care.</p>
+                        <button onclick="unlockFirstSection()" class="mt-10 bg-slate-600 hover:bg-slate-500 text-white font-black py-4 px-12 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto">Begin Module <i class="fa-solid fa-arrow-right ml-3"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 1: Definition & Significance -->
+            <section id="overview" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-preterm pb-3"><i class="fa-solid fa-book-open text-preterm mr-4"></i> Definition & Significance</h2>
+                    <div class="bg-preterm-light/20 border-l-4 border-preterm p-4 rounded-r mb-6">Premature delivery (preterm birth) is defined as birth that occurs before <span class="reveal-text">37 completed weeks (i.e., less than 259 days)</span> of gestation. It is the single most important cause of neonatal mortality and morbidity worldwide.</div>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Subcategories:</strong> Extremely preterm (<28 weeks), very preterm (28 to <32 weeks), moderate to late preterm (32 to <37 weeks).</li>
+                        <li><strong>Global incidence:</strong> Approximately 10–12% of all births.</li>
+                        <li><strong>Consequences:</strong> Respiratory distress syndrome (RDS), intraventricular hemorrhage (IVH), necrotizing enterocolitis (NEC), sepsis, long‑term neurodevelopmental impairment, cerebral palsy.</li>
+                        <li><strong>Economic and emotional burden:</strong> Prolonged NICU stay, lifelong disabilities, parental stress.</li>
+                    </ul>
+                    <button onclick="openQuiz('overview')" class="mt-8 w-full bg-preterm text-white font-black py-4 rounded-xl shadow-md hover:bg-preterm-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 2: Risk Factors & Prevention -->
+            <section id="risk" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-preterm pb-3"><i class="fa-solid fa-chart-line text-preterm mr-4"></i> Risk Factors & Prevention</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong class="text-preterm">👩 Risk Factors</strong><br>• <span class="reveal-text">Prior preterm birth (strongest predictor)</span><br>• Multiple gestation, short cervical length (<25 mm)<br>• Uterine anomalies, cervical insufficiency<br>• Infection (UTI, bacterial vaginosis, periodontal disease)<br>• Smoking, substance abuse, low pre‑pregnancy BMI<br>• African‑American race, low socioeconomic status, stress</div>
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong class="text-preterm">🛡️ Prevention Strategies</strong><br>• <span class="reveal-text">Progesterone supplementation (17‑OHPC) for prior preterm birth</span><br>• Cervical cerclage for short cervix with prior preterm birth<br>• Treating bacterial vaginosis, smoking cessation<br>• Optimizing maternal nutrition, avoiding excessive physical strain</div>
+                    </div>
+                    <button onclick="openQuiz('risk')" class="mt-8 w-full bg-preterm text-white font-black py-4 rounded-xl shadow-md hover:bg-preterm-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 3: Prediction & Diagnosis -->
+            <section id="diagnosis" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-preterm pb-3"><i class="fa-solid fa-stethoscope text-preterm mr-4"></i> Prediction & Diagnosis of Preterm Labor</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Clinical signs:</strong> Regular uterine contractions (≥4 in 20 min or ≥8 in 60 min), low back pain, pelvic pressure, menstrual‑like cramps, change in vaginal discharge.</li>
+                        <li><strong>Diagnostic criteria:</strong> Cervical dilation ≥2 cm or effacement ≥80% with contractions, or documented cervical change on serial exams.</li>
+                        <li><strong>Predictive tests:</strong> <span class="reveal-text">Transvaginal cervical length <20–25 mm</span> predicts preterm birth. <span class="reveal-text">Fetal fibronectin (fFN)</span> – negative result has high negative predictive value (rule out delivery in 2 weeks).</li>
+                        <li><strong>Differential:</strong> Braxton Hicks contractions, UTI, chorioamnionitis.</li>
+                    </ul>
+                    <button onclick="openQuiz('diagnosis')" class="mt-8 w-full bg-preterm text-white font-black py-4 rounded-xl shadow-md hover:bg-preterm-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 4: Management (Tocolysis, Corticosteroids, MgSO4) -->
+            <section id="management" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-preterm pb-3"><i class="fa-solid fa-hand-holding-medical text-preterm mr-4"></i> Management of Preterm Labor</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Tocolysis:</strong> Medications to delay delivery for 48 hours to allow corticosteroids to work. First‑line: <span class="reveal-text">nifedipine (calcium channel blocker)</span> or <span class="reveal-text">indomethacin (NSAID, <32 weeks)</span>. Avoid in chorioamnionitis, abruption, fetal distress.</li>
+                        <li><strong>Corticosteroids:</strong> <span class="reveal-text">Betamethasone (12 mg IM q24h x2) or dexamethasone (6 mg IM q12h x4)</span> for women 24–34 weeks. Accelerates fetal lung maturity, reduces RDS, IVH, neonatal death.</li>
+                        <li><strong>Magnesium sulfate for neuroprotection:</strong> Administered to women <32 weeks to reduce risk of cerebral palsy. Loading dose + maintenance infusion.</li>
+                        <li><strong>Antibiotics:</strong> For GBS prophylaxis and, in PPROM, latency antibiotics (ampicillin + erythromycin).</li>
+                        <li><strong>Delivery planning:</strong> If tocolysis fails or contraindicated, prepare for preterm delivery with NICU team present.</li>
+                    </ul>
+                    <button onclick="openQuiz('management')" class="mt-8 w-full bg-preterm text-white font-black py-4 rounded-xl shadow-md hover:bg-preterm-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 5: Neonatal Complications & Outcomes -->
+            <section id="complications" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-preterm pb-3"><i class="fa-solid fa-exclamation-triangle text-preterm mr-4"></i> Neonatal Complications & Long‑Term Outcomes</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong class="text-preterm">🫁 Short‑term complications</strong><br>• Respiratory distress syndrome (RDS)<br>• Apnea of prematurity<br>• Intraventricular hemorrhage (IVH)<br>• Necrotizing enterocolitis (NEC)<br>• Patent ductus arteriosus (PDA)<br>• Retinopathy of prematurity (ROP)<br>• Sepsis, hyperbilirubinemia, hypoglycemia</div>
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong class="text-preterm">🧠 Long‑term complications</strong><br>• Cerebral palsy (especially with severe IVH)<br>• Cognitive delay, learning disabilities<br>• Behavioral problems (ADHD)<br>• Chronic lung disease (bronchopulmonary dysplasia)<br>• Hearing and visual impairment<br>• Higher risk of metabolic syndrome in adulthood</div>
+                    </div>
+                    <div class="bg-amber-50 p-2 rounded-lg mt-2 text-sm">⚠️ <strong>Prognosis improves with each additional week in utero.</strong> Every day of delay reduces neonatal morbidity.</div>
+                    <button onclick="openQuiz('complications')" class="mt-8 w-full bg-preterm text-white font-black py-4 rounded-xl shadow-md hover:bg-preterm-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 6: Nursing Care & Parent Support -->
+            <section id="nursing" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-preterm pb-3"><i class="fa-solid fa-user-nurse text-preterm mr-4"></i> Nursing Care & Parent Support</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Antepartum care:</strong> Identify risk factors, educate on signs of preterm labor, administer progesterone/cerclage as indicated.</li>
+                        <li><strong>During preterm labor:</strong> Monitor FHR and contractions, administer tocolytics, corticosteroids, MgSO4 as ordered, keep patient informed, prepare for transfer to tertiary center if needed.</li>
+                        <li><strong>Delivery preparation:</strong> Ensure NICU team present, warm delivery room, radiant warmer, resuscitation equipment ready.</li>
+                        <li><strong>Postpartum / NICU support:</strong> Facilitate kangaroo care (skin‑to‑skin), breastfeeding support, refer to social work/psychology for parental stress, provide education about prematurity.</li>
+                        <li><strong>Parental emotional support:</strong> Acknowledge fear, guilt, and grief; encourage bonding; explain NICU procedures; involve parents in care.</li>
+                    </ul>
+                    <button onclick="openQuiz('nursing')" class="mt-8 w-full bg-preterm text-white font-black py-4 rounded-xl shadow-md hover:bg-preterm-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 7: Mnemonics -->
+            <section id="mnemonics" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-preterm pb-3"><i class="fa-solid fa-brain text-preterm mr-4"></i> Mnemonic Appendix</h2>
+                    <div class="overflow-x-auto rounded-xl border">
+                        <table class="w-full text-left text-sm md:text-base"><thead class="bg-preterm-dark text-white"><table><th class="p-3">Topic</th><th class="p-3">Mnemonic</th><th class="p-3">Meaning</th></tr></thead>
+                        <tbody><tr><td class="p-3 font-semibold">Preterm birth definition</span></td><td class="font-black"><37 weeks</span></td><td class="reveal-text">Before 37 completed weeks</span></td>
+                        <tr class="bg-slate-50"><td class="p-3 font-semibold">Risk factors</span></td><td class="font-black">P I M S</span></td><td class="reveal-text">Prior preterm birth, Infection, Multiple gestation, Short cervix</span></td>
+                        <tr><td class="p-3 font-semibold">Tocolytics (first‑line)</span></td><td class="font-black">N I</span></td><td class="reveal-text">Nifedipine, Indomethacin (<32 weeks)</span></td>
+                        <tr class="bg-slate-50"><td class="p-3 font-semibold">Corticosteroid indication</span></td><td class="font-black">24-34 weeks</span><td><td class="reveal-text">24 to 34 weeks gestation</span></td>
+                        <tr><td class="p-3 font-semibold">Neonatal complications (early)</span></td><td class="font-black">R A I N</span></td><td class="reveal-text">RDS, Apnea, IVH, NEC</span></td>
+                        </tbody>
+                    </table>
+                    <button onclick="openQuiz('final_quiz')" class="mt-8 w-full bg-amber-500 text-slate-900 font-black py-4 rounded-xl shadow-md hover:bg-amber-400 text-lg"><i class="fa-solid fa-graduation-cap mr-3"></i> Take Final 50‑Item Exam</button>
+                </div>
+            </section>
+
+            <!-- Final Quiz Section -->
+            <section id="final_quiz_sec" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-amber-400 mb-6"></i>
+                    <h2 class="text-4xl font-black text-slate-800 mb-4">Final 50‑Item Exam</h2>
+                    <p class="text-lg text-slate-600 mb-8">Covers all 6 sections. 75% required to pass.</p>
+                    <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-preterm-dark text-white font-black py-4 rounded-xl shadow-md hover:bg-preterm text-xl">Start Final Exam</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+            <p class="text-slate-600 mb-6 font-medium border-b pb-4">Score ≥75% to unlock next section.</p>
+            <div id="quiz-questions-container" class="space-y-4"></div>
+            <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-preterm text-white font-bold py-4 rounded-xl shadow-lg text-lg">Submit Answers</button>
+            <div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100 border"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            let unlockedSections = ['home'];
+            // Quiz data – 10 questions each for 6 sections (overview, risk, diagnosis, management, complications, nursing)
+            const quizzes = {
+                overview: {
+                    title: "Quiz 1: Definition & Significance (10 items)",
+                    next: "risk",
+                    questions: [
+                        { q: "Premature delivery is defined as birth before:", options: ["36 weeks", "37 weeks", "38 weeks", "40 weeks"], ans: 1 },
+                        { q: "Extremely preterm refers to gestational age less than:", options: ["24 weeks", "28 weeks", "32 weeks", "34 weeks"], ans: 1 },
+                        { q: "What is the approximate global incidence of preterm birth?", options: ["5%", "10–12%", "20%", "30%"], ans: 1 },
+                        { q: "The leading cause of neonatal mortality worldwide is:", options: ["Congenital anomalies", "Preterm birth", "Birth asphyxia", "Sepsis"], ans: 1 },
+                        { q: "Which neonatal complication is most directly related to prematurity?", options: ["Macrosomia", "Respiratory distress syndrome (RDS)", "Post‑term syndrome", "Polycythemia"], ans: 1 },
+                        { q: "Moderate to late preterm is defined as:", options: ["<28 weeks", "28–32 weeks", "32–37 weeks", "34–37 weeks"], ans: 2 },
+                        { q: "Preterm birth is responsible for approximately what percentage of neonatal deaths?", options: ["25%", "50%", "70%", "85%"], ans: 2 },
+                        { q: "Which of the following is a long‑term complication of prematurity?", options: ["Cerebral palsy", "Apnea of prematurity", "Necrotizing enterocolitis", "Hyperbilirubinemia"], ans: 0 },
+                        { q: "The single most important cause of neonatal morbidity and mortality is:", options: ["Maternal diabetes", "Preterm birth", "Preeclampsia", "Placenta previa"], ans: 1 },
+                        { q: "A baby born at 30 weeks is classified as:", options: ["Extremely preterm", "Very preterm", "Moderate preterm", "Late preterm"], ans: 1 }
+                    ]
+                },
+                risk: {
+                    title: "Quiz 2: Risk Factors & Prevention (10 items)",
+                    next: "diagnosis",
+                    questions: [
+                        { q: "The strongest predictor of preterm birth in a current pregnancy is:", options: ["Short cervix", "Prior preterm birth", "Multiple gestation", "Infection"], ans: 1 },
+                        { q: "Progesterone supplementation (17‑OHPC) is indicated for women with:", options: ["Multiple gestation", "Prior spontaneous preterm birth", "Short cervix without prior preterm birth", "Gestational diabetes"], ans: 1 },
+                        { q: "Which cervical length on transvaginal ultrasound is concerning for preterm birth?", options: [">30 mm", ">25 mm", "<25 mm", "<10 mm"], ans: 2 },
+                        { q: "Cervical cerclage is recommended for:", options: ["Any woman with short cervix", "Short cervix with prior spontaneous preterm birth", "All twin pregnancies", "Placenta previa"], ans: 1 },
+                        { q: "Smoking cessation during pregnancy reduces the risk of:", options: ["Preterm birth and IUGR", "Gestational diabetes", "Polyhydramnios", "Post‑term pregnancy"], ans: 0 },
+                        { q: "Which infection is most strongly associated with preterm birth?", options: ["Asymptomatic bacteriuria", "Bacterial vaginosis", "Group B streptococcus", "Candidiasis"], ans: 1 },
+                        { q: "A woman with a history of preterm birth at 30 weeks is at increased risk for:", options: ["Recurrent preterm birth (20–30%)", "Post‑term birth", "Placenta previa", "Gestational diabetes"], ans: 0 },
+                        { q: "Which of the following is a modifiable risk factor for preterm birth?", options: ["Prior preterm birth", "Uterine anomaly", "Smoking", "Multiple gestation"], ans: 2 },
+                        { q: "Optimal interpregnancy interval to reduce preterm birth risk is:", options: ["<6 months", "12–18 months", ">5 years", "Any interval"], ans: 1 },
+                        { q: "African‑American race is associated with increased preterm birth risk due to:", options: ["Genetic predisposition and social determinants", "No known reason", "Higher maternal age", "Lower rate of multiple gestation"], ans: 0 }
+                    ]
+                },
+                diagnosis: {
+                    title: "Quiz 3: Prediction & Diagnosis (10 items)",
+                    next: "management",
+                    questions: [
+                        { q: "A negative fetal fibronectin (fFN) at 30 weeks indicates:", options: ["High risk of preterm birth", "Low risk of delivery within 2 weeks", "Chorioamnionitis", "Immediate delivery needed"], ans: 1 },
+                        { q: "Which test is most predictive of preterm birth in symptomatic women?", options: ["fFN", "Cervical length <25 mm", "Contraction frequency only", "Maternal fever"], ans: 1 },
+                        { q: "A patient at 28 weeks reports regular contractions. The nurse should first:", options: ["Send her home", "Assess cervical status and contraction frequency", "Administer betamethasone", "Perform vaginal exam"], ans: 1 },
+                        { q: "The diagnosis of preterm labor requires documentation of:", options: ["Uterine contractions only", "Cervical change (dilation or effacement) with contractions", "Ruptured membranes only", "Fetal distress"], ans: 1 },
+                        { q: "A transvaginal cervical length of 18 mm at 28 weeks is:", options: ["Normal", "Short – increased risk of preterm birth", "Long – reassuring", "Not measured"], ans: 1 },
+                        { q: "Which of the following differentiates preterm labor from Braxton Hicks?", options: ["Braxton Hicks are irregular and do not cause cervical change", "Preterm labor always includes rupture of membranes", "Braxton Hicks are associated with back pain", "Preterm labor has no cervical change"], ans: 0 },
+                        { q: "A patient with preterm contractions and cervical length 30 mm has a:", options: ["High risk of delivery", "Low risk of preterm birth", "Need for immediate tocolysis", "Chorioamnionitis"], ans: 1 },
+                        { q: "Fetal fibronectin is most useful for:", options: ["Diagnosing preterm labor", "Predicting preterm birth in symptomatic women (high NPV)", "Determining fetal lung maturity", "Assessing amniotic fluid"], ans: 1 },
+                        { q: "Which symptom is NOT typical of preterm labor?", options: ["Low back pain", "Pelvic pressure", "Painless bright red bleeding", "Menstrual‑like cramps"], ans: 2 },
+                        { q: "A patient at 32 weeks has cervical length 22 mm and positive fFN. The nurse should anticipate:", options: ["Discharge home", "Increased surveillance and possible admission", "Immediate cesarean", "No intervention"], ans: 1 }
+                    ]
+                },
+                management: {
+                    title: "Quiz 4: Management (Tocolysis, Steroids, MgSO4) (10 items)",
+                    next: "complications",
+                    questions: [
+                        { q: "First‑line tocolytic agent according to ACOG is:", options: ["Terbutaline", "Nifedipine", "Magnesium sulfate", "Indomethacin"], ans: 1 },
+                        { q: "The primary purpose of tocolysis is to:", options: ["Stop preterm labor permanently", "Delay delivery for 48 hours to allow corticosteroids", "Induce fetal lung maturity", "Prevent infection"], ans: 1 },
+                        { q: "Betamethasone for fetal lung maturity is indicated between:", options: ["20–28 weeks", "24–34 weeks", "34–36 weeks", ">37 weeks"], ans: 1 },
+                        { q: "Magnesium sulfate for neuroprotection is given to women at risk of preterm delivery before:", options: ["28 weeks", "32 weeks", "34 weeks", "36 weeks"], ans: 1 },
+                        { q: "A contraindication to tocolysis is:", options: ["Short cervix", "Chorioamnionitis", "Multiple gestation", "Prior preterm birth"], ans: 1 },
+                        { q: "Corticosteroids reduce the incidence of:", options: ["Preterm labor", "Respiratory distress syndrome and IVH", "Maternal infection", "Placental abruption"], ans: 1 },
+                        { q: "Which of the following is a side effect of nifedipine tocolysis?", options: ["Tachycardia and hypotension", "Respiratory depression", "Neonatal seizures", "Oligohydramnios"], ans: 0 },
+                        { q: "If a patient with preterm labor is at 30 weeks and has mature lung indices, corticosteroids:", options: ["Are still indicated", "Are not needed", "Should be given only if delivery expected in 24 hours", "May be omitted"], ans: 2 },
+                        { q: "Magnesium sulfate should be discontinued when:", options: ["Patient has headache", "Urine output >30 mL/hr", "Respiratory rate <12, absent reflexes, or oliguria", "Fetal heart rate accelerates"], ans: 2 },
+                        { q: "A patient receiving tocolysis with nifedipine should have blood pressure monitored because:", options: ["It causes hypertension", "It can cause hypotension", "It has no effect", "It causes arrhythmia"], ans: 1 }
+                    ]
+                },
+                complications: {
+                    title: "Quiz 5: Neonatal Complications & Outcomes (10 items)",
+                    next: "nursing",
+                    questions: [
+                        { q: "The most common respiratory complication of prematurity is:", options: ["Apnea of prematurity", "Respiratory distress syndrome (RDS)", "Pneumonia", "Pneumothorax"], ans: 1 },
+                        { q: "Intraventricular hemorrhage (IVH) is most common in:", options: ["Term infants", "Very preterm infants (<32 weeks)", "Infants of diabetic mothers", "Post‑term infants"], ans: 1 },
+                        { q: "Necrotizing enterocolitis (NEC) is characterized by:", options: ["Hepatic injury", "Intestinal necrosis and inflammation", "Renal failure", "Cardiac defect"], ans: 1 },
+                        { q: "Retinopathy of prematurity (ROP) is caused by:", options: ["Infection", "Abnormal retinal blood vessel development due to oxygen exposure", "Genetic mutation", "Maternal diabetes"], ans: 1 },
+                        { q: "The most common long‑term neurodevelopmental disability in preterm infants is:", options: ["Hydrocephalus", "Cerebral palsy", "Microcephaly", "Epilepsy"], ans: 1 },
+                        { q: "Bronchopulmonary dysplasia (BPD) is a complication of:", options: ["Prolonged mechanical ventilation in premature infants", "In utero infection", "Maternal smoking", "Premature rupture of membranes"], ans: 0 },
+                        { q: "Preterm infants are at increased risk for hypothermia due to:", options: ["Large body surface area, thin skin, and lack of subcutaneous fat", "High metabolic rate", "Maternal fever", "Polycythemia"], ans: 0 },
+                        { q: "Patent ductus arteriosus (PDA) in preterm infants often requires:", options: ["Surgical ligation or medical closure (indomethacin)", "No treatment", "Antibiotics", "Blood transfusion"], ans: 0 },
+                        { q: "A preterm infant with hyperbilirubinemia is at risk for:", options: ["Kernicterus (bilirubin‑induced neurologic dysfunction)", "Anemia", "Polycythemia", "Hypoglycemia"], ans: 0 },
+                        { q: "The most common infection in preterm infants is:", options: ["Sepsis (early‑onset or late‑onset)", "Meningitis", "Pneumonia", "Urinary tract infection"], ans: 0 }
+                    ]
+                },
+                nursing: {
+                    title: "Quiz 6: Nursing Care & Parent Support (10 items)",
+                    next: "mnemonics",
+                    questions: [
+                        { q: "The nurse should teach a high‑risk patient to report which signs of preterm labor?", options: ["Regular contractions, pelvic pressure, backache", "Increased fetal movement", "Heartburn", "Constipation"], ans: 0 },
+                        { q: "Kangaroo care (skin‑to‑skin) benefits preterm infants by:", options: ["Improving thermoregulation, breastfeeding, and bonding", "Causing infection", "Delaying discharge", "Increasing respiratory distress"], ans: 0 },
+                        { q: "The nurse caring for a patient receiving magnesium sulfate should monitor for:", options: ["Respiratory rate, deep tendon reflexes, urine output", "Hypertension only", "Fever", "Bradycardia"], ans: 0 },
+                        { q: "When a preterm delivery is imminent, the nurse should ensure:", options: ["NICU team present, radiant warmer, resuscitation equipment", "Room temperature low", "Delayed cord clamping for 5 minutes", "No oxygen available"], ans: 0 },
+                        { q: "Parental emotional support for a premature delivery includes:", options: ["Acknowledging guilt/fear, facilitating bonding, referring to support groups", "Telling them everything will be fine", "Avoiding NICU visitation", "Withholding information"], ans: 0 },
+                        { q: "A patient with a history of prior preterm birth should be advised about:", options: ["Progesterone prophylaxis, cervical length screening, early warning signs", "Bed rest throughout pregnancy", "Induction at 37 weeks", "No special care"], ans: 0 },
+                        { q: "The nurse should document all EXCEPT regarding preterm delivery:", options: ["Gestational age, birth weight, Apgar scores, maternal interventions", "Father's shoe size", "NICU team present", "Corticosteroid administration"], ans: 1 },
+                        { q: "A mother of a very preterm infant expresses guilt. The best response is:", options: ["'You did nothing wrong; prematurity often has no single cause. You are giving your baby love.'", "'It's your fault for not resting enough.'", "'Don't worry about it.'", "'You should have taken progesterone.'"], ans: 0 },
+                        { q: "Which intervention helps parents bond with a preterm infant in the NICU?", options: ["Kangaroo care, reading to baby, helping with care (diapering, temperature)", "Keeping parents away to reduce infection", "Using only electronic communication", "Avoiding touch"], ans: 0 },
+                        { q: "The nurse should teach a patient on bed rest to prevent thromboembolism by:", options: ["Leg exercises, hydration, compression stockings", "Complete immobilization", "Restricting fluids", "Wearing tight clothing"], ans: 0 }
+                    ]
+                }
+            };
+            
+            // Build final 50‑item exam (10 from each of 6 sections, total 60 → take 8–9 each for 50)
+            let finalQuestions = [];
+            for(let sec of ['overview','risk','diagnosis','management','complications','nursing']) {
+                finalQuestions = finalQuestions.concat(quizzes[sec].questions.slice(0,9));
+            }
+            while(finalQuestions.length < 50) finalQuestions.push({ q: "What is the most common cause of neonatal respiratory distress in preterm infants?", options: ["Pneumonia", "Respiratory distress syndrome", "Meconium aspiration", "Pneumothorax"], ans: 1 });
+            quizzes['final_quiz'] = { title: "Final 50‑Item Exam: Premature Delivery", next: null, questions: finalQuestions.slice(0,50) };
+            
+            // Global functions
+            window.unlockedSections = unlockedSections;
+            window.quizzes = quizzes;
+            
+            window.unlockFirstSection = function() {
+                if(!unlockedSections.includes('overview')) {
+                    unlockedSections.push('overview');
+                    updateSidebarUI();
+                }
+                showSection('overview');
+            };
+            
+            window.showSection = function(id) {
+                if(!unlockedSections.includes(id) && id !== 'home') {
+                    alert("Complete the previous section quiz (≥75%) to unlock this content.");
+                    return;
+                }
+                document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+                const target = document.getElementById(id);
+                if(target) target.classList.remove('hidden');
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                const activeBtn = document.getElementById('btn-'+id);
+                if(activeBtn) activeBtn.classList.add('active');
+                if(window.innerWidth < 768) document.getElementById('sidebar')?.classList.add('hidden');
+                document.querySelector('main').scrollTop = 0;
+            };
+            
+            function updateSidebarUI() {
+                const all = ['home','overview','risk','diagnosis','management','complications','nursing','mnemonics','final_quiz_sec'];
+                all.forEach(sec => {
+                    const btn = document.getElementById('btn-'+sec);
+                    if(!btn) return;
+                    const lockIcon = btn.querySelector('.fa-lock'), mainIcon = btn.querySelector('.nav-icon');
+                    if(unlockedSections.includes(sec) || sec === 'home') {
+                        btn.classList.remove('locked-section');
+                        if(lockIcon) lockIcon.classList.add('hidden');
+                        if(mainIcon) mainIcon.classList.remove('hidden');
+                    } else {
+                        btn.classList.add('locked-section');
+                        if(lockIcon) lockIcon.classList.remove('hidden');
+                        if(mainIcon) mainIcon.classList.add('hidden');
+                    }
+                });
+            }
+            
+            let currentQuiz = null;
+            window.openQuiz = function(sectionId) {
+                currentQuiz = sectionId;
+                const qd = quizzes[sectionId];
+                if(!qd) return;
+                document.getElementById('quiz-title').innerText = qd.title;
+                const container = document.getElementById('quiz-questions-container');
+                container.innerHTML = '';
+                qd.questions.forEach((q, idx) => {
+                    let html = `<div class="bg-slate-50 p-4 rounded-xl border mb-4"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2">`;
+                    q.options.forEach((opt, oi) => {
+                        html += `<label class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-preterm"><span>${opt}</span></label>`;
+                    });
+                    html += `</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`;
+                    container.innerHTML += html;
+                });
+                document.getElementById('quiz-submit-btn').classList.remove('hidden');
+                document.getElementById('quiz-result-container').classList.add('hidden');
+                document.getElementById('quiz-modal').classList.remove('hidden');
+            };
+            
+            window.closeQuiz = function() { document.getElementById('quiz-modal').classList.add('hidden'); };
+            
+            window.submitQuiz = function() {
+                const qd = quizzes[currentQuiz];
+                if(!qd) return;
+                let score = 0;
+                for(let i = 0; i < qd.questions.length; i++) {
+                    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                    const isCorrect = selected && parseInt(selected.value) === qd.questions[i].ans;
+                    if(isCorrect) score++;
+                    const fbDiv = document.querySelector(`.feedback-${i}`);
+                    if(fbDiv) {
+                        fbDiv.classList.remove('hidden');
+                        const correctAns = qd.questions[i].options[qd.questions[i].ans];
+                        if(isCorrect) {
+                            fbDiv.innerHTML = `<span class="text-green-700"><i class="fa-regular fa-circle-check"></i> Correct!</span>`;
+                            fbDiv.parentElement?.classList.add('quiz-feedback-correct');
+                            fbDiv.parentElement?.classList.remove('quiz-feedback-wrong');
+                        } else {
+                            const selectedText = selected ? qd.questions[i].options[parseInt(selected.value)] : "No answer";
+                            fbDiv.innerHTML = `<span class="text-red-700"><i class="fa-regular fa-circle-xmark"></i> Incorrect. Correct: ${correctAns}. Your answer: ${selectedText}</span>`;
+                            fbDiv.parentElement?.classList.add('quiz-feedback-wrong');
+                            fbDiv.parentElement?.classList.remove('quiz-feedback-correct');
+                        }
+                    }
+                }
+                const percent = (score / qd.questions.length) * 100;
+                const resultDiv = document.getElementById('quiz-result-container');
+                const btn = document.getElementById('quiz-submit-btn');
+                btn.classList.add('hidden');
+                resultDiv.classList.remove('hidden');
+                if(percent >= 75) {
+                    if(currentQuiz === 'final_quiz') {
+                        resultDiv.innerHTML = `<div class="text-amber-500 text-6xl text-center">🏆</div><h3 class="text-2xl font-black text-center">Mastery Achieved!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><p class="text-center text-green-700">You have mastered Premature Delivery based on Adele Pillitteri.</p><button onclick="closeQuiz()" class="mt-4 w-full bg-preterm text-white py-2 rounded-lg">Close</button>`;
+                        return;
+                    }
+                    if(qd.next && !unlockedSections.includes(qd.next)) {
+                        unlockedSections.push(qd.next);
+                        if(qd.next === 'mnemonics') unlockedSections.push('final_quiz_sec');
+                        updateSidebarUI();
+                    }
+                    resultDiv.innerHTML = `<div class="text-green-600 text-5xl text-center">✓</div><h3 class="text-2xl font-black text-center">Passed!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qd.next}')" class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg">Unlock Next Section</button>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="text-red-500 text-5xl text-center">✗</div><h3 class="text-2xl font-black text-center">Failed</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%). Need 75%.</p><button onclick="openQuiz('${currentQuiz}')" class="mt-4 w-full bg-slate-600 text-white py-2 rounded-lg">Try Again</button>`;
+                }
+            };
+            
+            window.toggleRecallMode = function() {
+                const active = !document.body.classList.contains('recall-mode');
+                const toggle = document.getElementById('recall-toggle'), knob = document.getElementById('recall-knob');
+                if(active) {
+                    document.body.classList.add('recall-mode');
+                    toggle.classList.add('bg-preterm');
+                    knob.classList.add('translate-x-6');
+                } else {
+                    document.body.classList.remove('recall-mode');
+                    toggle.classList.remove('bg-preterm');
+                    knob.classList.remove('translate-x-6');
+                }
+            };
+            
+            window.toggleMobileMenu = function() {
+                const s = document.getElementById('sidebar');
+                if(s.classList.contains('hidden')) s.classList.remove('hidden');
+                else s.classList.add('hidden');
+            };
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                updateSidebarUI();
+                document.querySelectorAll('.reveal-text').forEach(el => {
+                    el.addEventListener('click', function() {
+                        if(document.body.classList.contains('recall-mode')) this.classList.toggle('revealed');
+                    });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
